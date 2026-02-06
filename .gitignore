@@ -105,7 +105,8 @@ i18n.cache
 packages/**/.yarn/ci-cache/
 
 # AI
-.claude
+.claude/*
+!.claude/skills/
 
 # trigger.dev
 .trigger
