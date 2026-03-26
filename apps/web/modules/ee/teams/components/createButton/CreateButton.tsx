@@ -1,13 +1,10 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-
 import { useCompatSearchParams } from "@calcom/lib/hooks/useCompatSearchParams";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import classNames from "@calcom/ui/classNames";
 import { Avatar } from "@calcom/ui/components/avatar";
 import type { ButtonColor } from "@calcom/ui/components/button";
-import { Button } from "@calcom/ui/components/button";
 import {
   Dropdown,
   DropdownItem,
@@ -16,6 +13,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@calcom/ui/components/dropdown";
+import { usePathname, useRouter } from "next/navigation";
+import { Button } from "../../../../../components/ui/adapters/button-adapter";
 
 export interface Option {
   platform?: boolean;
@@ -72,12 +71,8 @@ export function CreateButton(props: CreateBtnProps) {
   // inject selection data into url for correct router history
   const openModal = (option: Option) => {
     const _searchParams = new URLSearchParams(searchParams.toString());
-    function setParamsIfDefined(
-      key: string,
-      value: string | number | boolean | null | undefined
-    ) {
-      if (value !== undefined && value !== null)
-        _searchParams.set(key, value.toString());
+    function setParamsIfDefined(key: string, value: string | number | boolean | null | undefined) {
+      if (value !== undefined && value !== null) _searchParams.set(key, value.toString());
     }
     setParamsIfDefined("dialog", "new");
     setParamsIfDefined("eventPage", option.slug);
@@ -92,25 +87,21 @@ export function CreateButton(props: CreateBtnProps) {
     <>
       {!hasTeams && !platform ? (
         <Button
-          onClick={() =>
-            CreateDialog
-              ? openModal(options[0])
-              : createFunction
-              ? createFunction(options[0].teamId || undefined)
-              : null
-          }
+          onClick={() => {
+            if (CreateDialog) {
+              openModal(options[0]);
+            } else if (createFunction) {
+              createFunction(options[0].teamId || undefined);
+            }
+          }}
           data-testid="create-button"
           StartIcon={startIcon}
           EndIcon={endIcon}
           size="sm"
           loading={isPending}
           variant={disableMobileButton ? "button" : "fab"}
-          className={classNames(
-            disableMobileButton && "md:min-h-min md:min-w-min",
-            className
-          )}
-          {...restProps}
-        >
+          className={classNames(disableMobileButton && "md:min-h-min md:min-w-min", className)}
+          {...restProps}>
           {buttonText ? buttonText : t("new")}
         </Button>
       ) : (
@@ -123,20 +114,12 @@ export function CreateButton(props: CreateBtnProps) {
               size="sm"
               data-testid="create-button-dropdown"
               loading={isPending}
-              className={classNames(
-                disableMobileButton && "md:min-h-min md:min-w-min",
-                className
-              )}
-              {...restProps}
-            >
+              className={classNames(disableMobileButton && "md:min-h-min md:min-w-min", className)}
+              {...restProps}>
               {buttonText ? buttonText : t("new")}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent
-            sideOffset={14}
-            align="end"
-            className="scroll-bar max-h-60 overflow-y-auto"
-          >
+          <DropdownMenuContent sideOffset={14} align="end" className="scroll-bar max-h-60 overflow-y-auto">
             <DropdownMenuLabel>
               <div className="w-48 text-left text-xs">{subtitle}</div>
             </DropdownMenuLabel>
@@ -145,24 +128,14 @@ export function CreateButton(props: CreateBtnProps) {
                 <DropdownItem
                   type="button"
                   data-testid={`option${option.teamId ? "-team" : ""}-${idx}`}
-                  CustomStartIcon={
-                    <Avatar
-                      alt={option.label || ""}
-                      imageSrc={option.image}
-                      size="sm"
-                    />
-                  }
-                  onClick={() =>
-                    CreateDialog
-                      ? openModal(option)
-                      : createFunction
-                      ? createFunction(
-                          option.teamId || undefined,
-                          option.platform
-                        )
-                      : null
-                  }
-                >
+                  CustomStartIcon={<Avatar alt={option.label || ""} imageSrc={option.image} size="sm" />}
+                  onClick={() => {
+                    if (CreateDialog) {
+                      openModal(option);
+                    } else if (createFunction) {
+                      createFunction(option.teamId || undefined, option.platform);
+                    }
+                  }}>
                   {" "}
                   {/*improve this code */}
                   <span>{option.label}</span>

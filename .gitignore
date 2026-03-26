@@ -82,6 +82,7 @@ lint-results
 
 #Storybook
 apps/storybook/build-storybook.log
+storybook-static
 
 # Snaplet
 .snaplet/snapshots
