@@ -5,6 +5,7 @@ import { MembershipRole } from "@calcom/prisma/enums";
 
 import authedProcedure from "../../../procedures/authedProcedure";
 import { router } from "../../../trpc";
+import { ZCreateOneTimeMeetingInputSchema } from "./createOneTimeMeeting.schema";
 import { ZDeleteInputSchema } from "./delete.schema";
 import { ZGetActiveOnOptionsSchema } from "./getActiveOnOptions.schema";
 import { ZEventTypeInputSchema, ZGetEventTypesFromGroupSchema } from "./getByViewer.schema";
@@ -145,4 +146,15 @@ export const eventTypesRouter = router({
       input,
     });
   }),
+
+  createOneTimeMeeting: authedProcedure
+    .input(ZCreateOneTimeMeetingInputSchema)
+    .mutation(async ({ ctx, input }) => {
+      const { createOneTimeMeetingHandler } = await import("./createOneTimeMeeting.handler");
+
+      return createOneTimeMeetingHandler({
+        ctx,
+        input,
+      });
+    }),
 });

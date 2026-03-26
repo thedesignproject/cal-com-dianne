@@ -5,15 +5,19 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "../../packages/coss-ui/src/styles/globals.css",
-    "baseColor": "zinc",
-    "cssVariables": true
+    "css": "styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
   },
   "iconLibrary": "lucide",
+  "rtl": false,
   "aliases": {
-    "components": "@/components",
-    "hooks": "@coss/ui/hooks",
-    "utils": "@coss/ui/lib/utils",
-    "ui": "@coss/ui/components"
-  }
+    "components": "@components",
+    "utils": "@components/lib/utils",
+    "ui": "@components/ui",
+    "lib": "@components/lib",
+    "hooks": "@components/hooks"
+  },
+  "registries": {}
 }

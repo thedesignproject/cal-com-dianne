@@ -1,16 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useLayoutEffect } from "react";
-
 import {
   getOrgDomainConfigFromHostname,
   subdomainSuffix,
 } from "@calcom/features/ee/organizations/lib/orgDomains";
-import { DOCS_URL, IS_CALCOM, WEBSITE_URL } from "@calcom/lib/constants";
+import { IS_CALCOM, SUPPORT_MAIL_ADDRESS, WEBSITE_URL } from "@calcom/lib/constants";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { Icon } from "@calcom/ui/components/icon";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLayoutEffect } from "react";
 
 enum PageType {
   ORG = "ORG",
@@ -41,8 +41,9 @@ function getPageInfo(pathname: string, host: string) {
     return {
       username: currentOrgDomain ?? "",
       pageType: PageType.ORG,
-      url: `${WEBSITE_URL}/signup?callbackUrl=settings/organizations/new%3Fslug%3D${currentOrgDomain?.replace("/", "") ?? ""
-        }`,
+      url: `${WEBSITE_URL}/signup?callbackUrl=settings/organizations/new%3Fslug%3D${
+        currentOrgDomain?.replace("/", "") ?? ""
+      }`,
     };
   }
 }
@@ -61,31 +62,6 @@ export function NotFound({ host }: { host: string }) {
     }
   }, []);
 
-  const links = [
-    {
-      title: t("enterprise"),
-      description: "Learn more about organizations and subdomains in our enterprise plan.",
-      icon: "shield" as const,
-      href: `${WEBSITE_URL}/enterprise`,
-    },
-    {
-      title: t("documentation"),
-      description: t("documentation_description"),
-      icon: "file-text" as const,
-      href: DOCS_URL,
-    },
-    {
-      title: t("blog"),
-      description: t("blog_description"),
-      icon: "book-open" as const,
-      href: `${WEBSITE_URL}/blog`,
-    },
-  ];
-
-  /**
-   * If we're on 404 and the route is insights it means it is disabled
-   * TODO: Abstract this for all disabled features
-   **/
   if (isInsights) {
     return (
       <div className="min-h-screen bg-white px-4" data-testid="404-page">
@@ -110,110 +86,88 @@ export function NotFound({ host }: { host: string }) {
   }
 
   return (
-    <div className="bg-default min-h-screen px-4" data-testid="404-page">
-      <main className="mx-auto max-w-xl pb-6 pt-16 sm:pt-24">
-        <div className="text-center">
-          <p className="text-emphasis text-sm font-semibold uppercase tracking-wide">{t("error_404")}</p>
-          <h1 className="font-cal text-emphasis mt-2 text-4xl font-extrabold sm:text-5xl">
-            {isBookingSuccessPage ? "Booking not found" : t("page_doesnt_exist")}
-          </h1>
-          {isSubpage && pageType !== PageType.TEAM ? (
-            <span className="mt-2 inline-block text-lg">{t("check_spelling_mistakes_or_go_back")}</span>
-          ) : IS_CALCOM ? (
-            <a target="_blank" href={url} className="mt-2 inline-block text-lg" rel="noreferrer">
-              {t(`404_the_${pageType.toLowerCase()}`)}{" "}
-              {username ? (
-                <>
-                  <strong className="text-blue-500">{username}</strong>
-                  {` ${t("is_still_available")} `}
-                  <span className="text-blue-500">{t("register_now")}</span>.
-                </>
-              ) : null}
-            </a>
-          ) : (
-            <span className="mt-2 inline-block text-lg">
-              {t(`404_the_${pageType.toLowerCase()}`)}{" "}
-              {username ? (
-                <>
-                  <strong className="mt-2 inline-block text-lg text-green-500">{username}</strong>{" "}
-                  {t("is_still_available")}
-                </>
-              ) : null}
-            </span>
-          )}
-        </div>
-        <div className="mt-12">
-          {((!isSubpage && IS_CALCOM) || pageType === PageType.ORG || pageType === PageType.TEAM) && (
-            <ul role="list" className="my-4">
-              <li className="border-2 border-green-500 px-4 py-2">
-                <a
-                  href={url}
-                  target="_blank"
-                  className="relative flex items-start space-x-4 py-6 rtl:space-x-reverse"
-                  rel="noreferrer">
-                  <div className="shrink-0">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-50">
-                      <Icon name="check" className="h-6 w-6 text-green-500" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-emphasis text-base font-medium">
-                      <span className="focus-within:ring-empthasis rounded-sm focus-within:ring-2 focus-within:ring-offset-2">
-                        <span className="focus:outline-none">
-                          <span className="absolute inset-0" aria-hidden="true" />
-                          {t("register")}{" "}
-                          <strong className="text-green-500">{`${pageType === PageType.TEAM ? `${new URL(WEBSITE_URL).host}/team/` : ""
-                            }${username}${pageType === PageType.ORG ? `.${subdomainSuffix()}` : ""}`}</strong>
-                        </span>
-                      </span>
-                    </h3>
-                    <p className="text-subtle text-base">{t(`404_claim_entity_${pageType.toLowerCase()}`)}</p>
-                  </div>
-                  <div className="shrink-0 self-center">
-                    <Icon name="chevron-right" className="text-muted h-5 w-5" aria-hidden="true" />
-                  </div>
-                </a>
-              </li>
-            </ul>
-          )}
-          <h2 className="text-subtle text-sm font-semibold uppercase tracking-wide">{t("popular_pages")}</h2>
-          <ul role="list" className="border-subtle divide-subtle divide-y">
-            {links
-              .filter((_, idx) => pageType === PageType.ORG || idx !== 0)
-              .map((link, linkIdx) => (
-                <li key={linkIdx} className="px-4 py-2">
-                  <a
-                    href={link.href}
-                    className="relative flex items-start space-x-4 py-6 rtl:space-x-reverse">
-                    <div className="shrink-0">
-                      <span className="bg-cal-muted flex h-12 w-12 items-center justify-center rounded-lg">
-                        <Icon name={link.icon} className="text-default h-6 w-6" aria-hidden="true" />
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-emphasis text-base font-medium">
-                        <span className="focus-within:ring-empthasis rounded-sm focus-within:ring-2 focus-within:ring-offset-2">
-                          <span className="absolute inset-0" aria-hidden="true" />
-                          {link.title}
-                        </span>
-                      </h3>
-                      <p className="text-subtle text-base">{link.description}</p>
-                    </div>
-                    <div className="shrink-0 self-center">
-                      <Icon name="chevron-right" className="text-muted h-5 w-5" aria-hidden="true" />
-                    </div>
-                  </a>
-                </li>
-              ))}
-          </ul>
-          <div className="mt-8">
-            <Link href={WEBSITE_URL} className="hover:text-subtle text-emphasis text-base font-medium">
-              {t("or_go_back_home")}
-              <span aria-hidden="true"> &rarr;</span>
-            </Link>
+    <div className="bg-default flex min-h-screen flex-col" data-testid="404-page">
+      <div className="flex flex-1 flex-col md:flex-row">
+        {/* Left Side — Content */}
+        <div className="flex flex-1 flex-col justify-center px-8 py-16 md:px-20 lg:px-24">
+          <div className="flex max-w-lg flex-col gap-6">
+            {/* Badge */}
+            <div className="bg-subtle flex w-fit items-center gap-2 rounded-full px-3.5 py-1.5">
+              <span className="h-2 w-2 rounded-full bg-green-500" />
+              <span className="text-default text-sm font-medium">{t("error_404")}</span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="font-cal text-emphasis text-4xl leading-tight tracking-tight md:text-5xl md:leading-tight">
+              {isBookingSuccessPage ? t("booking_not_found") : t("page_doesnt_exist")}
+            </h1>
+
+            {/* Description */}
+            <p className="text-subtle text-base leading-relaxed md:text-lg">{t("404_description")}</p>
+
+            {/* Smart Username/Team/Org Registration CTA */}
+            {!isSubpage && IS_CALCOM && pageType !== PageType.OTHER && username && (
+              <a
+                target="_blank"
+                href={url}
+                rel="noreferrer"
+                className="border-subtle bg-subtle hover:bg-emphasis flex items-center gap-4 rounded-lg border p-4 transition-colors">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-50">
+                  <Icon name="check" className="h-5 w-5 text-green-500" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-emphasis text-sm font-medium">
+                    {t("register")}{" "}
+                    <strong className="text-green-600">
+                      {`${pageType === PageType.TEAM ? `${new URL(WEBSITE_URL).host}/team/` : ""}${username}${
+                        pageType === PageType.ORG ? `.${subdomainSuffix()}` : ""
+                      }`}
+                    </strong>
+                  </p>
+                  <p className="text-subtle text-sm">{t(`404_claim_entity_${pageType.toLowerCase()}`)}</p>
+                </div>
+                <Icon name="chevron-right" className="text-muted h-5 w-5 shrink-0" aria-hidden="true" />
+              </a>
+            )}
+
+            {(isSubpage || !IS_CALCOM) &&
+              pageType !== PageType.ORG &&
+              pageType !== PageType.TEAM &&
+              username && (
+                <p className="text-default text-base">
+                  {t(`404_the_${pageType.toLowerCase()}`)}{" "}
+                  <strong className="text-green-600">{username}</strong> {t("is_still_available")}
+                </p>
+              )}
+
+            {/* Buttons */}
+            <div className="flex items-center gap-3 pt-2">
+              <Link
+                href={WEBSITE_URL}
+                className="bg-inverted text-inverted inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90">
+                {t("return_to_home")}
+              </Link>
+              <a
+                href={`mailto:${SUPPORT_MAIL_ADDRESS}`}
+                className="border-subtle text-default inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-subtle">
+                {t("contact_support")}
+              </a>
+            </div>
           </div>
         </div>
-      </main>
+
+        {/* Right Side — Illustration */}
+        <div className="bg-subtle hidden flex-1 items-center justify-center md:flex">
+          <Image
+            src="/static/illustrations/under-construction.png"
+            alt={t("page_doesnt_exist")}
+            width={520}
+            height={460}
+            className="object-contain"
+            priority
+          />
+        </div>
+      </div>
     </div>
   );
 }
