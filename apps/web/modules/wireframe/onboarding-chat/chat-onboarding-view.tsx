@@ -149,14 +149,6 @@ export function ChatOnboardingView(): React.JSX.Element {
     handleUserResponse("availability-set", "I've set my availability");
   };
 
-  // Calculate opacity for message fading
-  const getMessageOpacity = (index: number, totalMessages: number): number => {
-    const messagesFromEnd = totalMessages - 1 - index;
-    if (messagesFromEnd <= 2) return 1;
-    if (messagesFromEnd <= 4) return 0.6;
-    return 0.3;
-  };
-
   const isComplete = currentStep === "complete" && !isTyping;
 
   return (
@@ -172,24 +164,25 @@ export function ChatOnboardingView(): React.JSX.Element {
         )
       }>
       {messages.map((message, index) => {
-        const opacity = getMessageOpacity(index, messages.length);
-
         if (message.sender === "system") {
           return (
-            <div key={message.id} style={{ opacity }}>
+            <div key={message.id}>
               <SystemMessage>{message.content}</SystemMessage>
             </div>
           );
         }
 
+        const isFirstBotMessage =
+          message.sender === "bot" && messages.findIndex((m) => m.sender === "bot") === index;
+
         return (
           <div key={message.id} className="space-y-3">
-            <ChatMessage sender={message.sender} opacity={opacity}>
+            <ChatMessage sender={message.sender} showLabel={isFirstBotMessage}>
               {message.content}
             </ChatMessage>
 
             {/* Show rich card for availability */}
-            {message.richCard === "availability" && opacity === 1 && (
+            {message.richCard === "availability" && (
               <RichCardAvailability onContinue={handleAvailabilityContinue} />
             )}
 
