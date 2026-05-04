@@ -1,0 +1,25 @@
+/*
+ * Template — component-scoped tokens and styles.
+ *
+ * Conventions:
+ *   - Define CSS custom properties under a single `.ui-component-name` selector.
+ *   - Style variants via `[data-variant="..."]`, sizes via `[data-size="..."]`, states via `[data-state="..."]`.
+ *   - No global styles. No reaching into other components.
+ *   - Every variant axis used here must be declared in ComponentName.meta.ts → variants.axes.
+ *
+ * Typography (REQUIRED if the component renders text):
+ *   - Read the font family from a host-provided token. Never hardcode and never use font-family: inherit.
+ *       Body / UI text:  --ui-component-name-font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+ *       Display titles:  --ui-component-name-font-family: var(--font-cal,  Georgia, serif);
+ *   - The host sets --font-sans / --font-cal on :root (Next.js via next/font, or .storybook/preview.css).
+ *   - Capture the family token in ComponentName.meta.ts → tokens.typography.fontFamily so AI tools see the contract.
+ */
+
+.ui-component-name {
+  /* Typography (delete if the component renders no text):
+   *   --ui-component-name-font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+   */
+  /* Other tokens:
+   *   --ui-component-name-...: ;
+   */
+}

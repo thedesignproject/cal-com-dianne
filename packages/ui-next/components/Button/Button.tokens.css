@@ -1,0 +1,196 @@
+/*
+ * Button — component-scoped tokens and styles.
+ * Source: Figma node 198:41491 (Cal DS 2.0).
+ *
+ * Variant axes are exposed via data-attributes:
+ *   - data-variant: primary | secondary | minimal | destructive
+ *   - data-size:    default | sm
+ *   - data-loading: "true" when an async action is pending (also disables the button)
+ */
+
+.ui-button {
+  /* — sizing tokens — */
+  --ui-button-radius: 8px;
+  --ui-button-gap: 4px;
+  --ui-button-font-family: var(
+    --font-sans,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
+  --ui-button-font-size: 14px;
+  --ui-button-line-height: 16px;
+  --ui-button-font-weight: 500;
+  --ui-button-padding-block: 8px;
+  --ui-button-padding-inline: 10px;
+  --ui-button-icon-size: 16px;
+
+  /* — neutral palette (resolved from alias/* tokens in Figma) — */
+  --ui-button-bg-default: #ffffff;
+  --ui-button-bg-muted: #f9fafb;
+  --ui-button-bg-brand: #111827;
+  --ui-button-bg-brand-hover: #374151;
+  --ui-button-border-default: #d1d5db;
+  --ui-button-border-emphasis: #9ca3af;
+  --ui-button-content-emphasis: #101010;
+  --ui-button-content-inverted: #f9fafb;
+
+  /* — destructive palette (resolved from core/red/* and alias/content/custom/error-text) — */
+  --ui-button-bg-error: #f9e3e2;
+  --ui-button-border-error-strong: #e77975;
+  --ui-button-border-error-subtle: #f6cccb;
+  --ui-button-content-error: #aa2e26;
+
+  /* — focus rings — */
+  --ui-button-ring-width: 2px;
+  --ui-button-ring-color-neutral: rgba(128, 128, 128, 0.3);
+  --ui-button-ring-color-error: rgba(240, 62, 63, 0.3);
+  --ui-button-ring-color: var(--ui-button-ring-color-neutral);
+
+  /* — resolved per variant in the cascading rules below — */
+  --ui-button-bg: transparent;
+  --ui-button-border-color: transparent;
+  --ui-button-color: var(--ui-button-content-emphasis);
+  --ui-button-disabled-opacity: 0.4;
+
+  /* — base style — */
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: var(--ui-button-gap);
+  border: 1px solid var(--ui-button-border-color);
+  border-radius: var(--ui-button-radius);
+  padding: var(--ui-button-padding-block) var(--ui-button-padding-inline);
+  background: var(--ui-button-bg);
+  color: var(--ui-button-color);
+  font-family: var(--ui-button-font-family);
+  font-size: var(--ui-button-font-size);
+  line-height: var(--ui-button-line-height);
+  font-weight: var(--ui-button-font-weight);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease;
+}
+
+.ui-button:focus {
+  outline: none;
+}
+.ui-button:focus-visible {
+  box-shadow: 0 0 0 var(--ui-button-ring-width) var(--ui-button-ring-color);
+}
+
+/* — sizes — */
+.ui-button[data-size="sm"] {
+  --ui-button-padding-block: 6px;
+  --ui-button-padding-inline: 8px;
+}
+
+/* — primary — */
+.ui-button[data-variant="primary"] {
+  --ui-button-bg: var(--ui-button-bg-brand);
+  --ui-button-border-color: var(--ui-button-bg-brand);
+  --ui-button-color: var(--ui-button-content-inverted);
+  --ui-button-disabled-opacity: 0.3;
+}
+.ui-button[data-variant="primary"]:not(:disabled):not([data-loading="true"]):hover {
+  --ui-button-bg: var(--ui-button-bg-brand-hover);
+  --ui-button-border-color: var(--ui-button-bg-brand-hover);
+}
+
+/* — secondary — */
+.ui-button[data-variant="secondary"] {
+  --ui-button-bg: var(--ui-button-bg-default);
+  --ui-button-border-color: var(--ui-button-border-default);
+  --ui-button-color: var(--ui-button-content-emphasis);
+}
+.ui-button[data-variant="secondary"]:not(:disabled):not([data-loading="true"]):hover,
+.ui-button[data-variant="secondary"]:focus-visible {
+  --ui-button-bg: var(--ui-button-bg-muted);
+  --ui-button-border-color: var(--ui-button-border-emphasis);
+}
+.ui-button[data-variant="secondary"][data-loading="true"] {
+  --ui-button-bg: var(--ui-button-bg-muted);
+  --ui-button-border-color: var(--ui-button-border-default);
+}
+
+/* — minimal (ghost) — */
+.ui-button[data-variant="minimal"] {
+  --ui-button-bg: transparent;
+  --ui-button-border-color: transparent;
+  --ui-button-color: var(--ui-button-content-emphasis);
+}
+.ui-button[data-variant="minimal"]:not(:disabled):not([data-loading="true"]):hover,
+.ui-button[data-variant="minimal"]:focus-visible,
+.ui-button[data-variant="minimal"][data-loading="true"] {
+  --ui-button-bg: var(--ui-button-bg-muted);
+}
+.ui-button[data-variant="minimal"]:disabled {
+  --ui-button-bg: var(--ui-button-bg-default);
+}
+
+/* — destructive — */
+.ui-button[data-variant="destructive"] {
+  --ui-button-bg: var(--ui-button-bg-default);
+  --ui-button-border-color: var(--ui-button-border-default);
+  --ui-button-color: var(--ui-button-content-emphasis);
+  --ui-button-ring-color: var(--ui-button-ring-color-error);
+}
+.ui-button[data-variant="destructive"]:not(:disabled):not([data-loading="true"]):hover {
+  --ui-button-bg: var(--ui-button-bg-muted);
+  --ui-button-border-color: var(--ui-button-border-error-strong);
+  --ui-button-color: var(--ui-button-content-error);
+}
+.ui-button[data-variant="destructive"]:focus-visible {
+  --ui-button-bg: var(--ui-button-bg-muted);
+  --ui-button-border-color: var(--ui-button-bg-muted);
+  --ui-button-color: var(--ui-button-content-error);
+}
+.ui-button[data-variant="destructive"][data-loading="true"],
+.ui-button[data-variant="destructive"]:disabled {
+  --ui-button-bg: var(--ui-button-bg-error);
+  --ui-button-border-color: var(--ui-button-border-error-subtle);
+  --ui-button-color: var(--ui-button-content-error);
+}
+
+/* — disabled / loading — */
+.ui-button:disabled {
+  cursor: not-allowed;
+  opacity: var(--ui-button-disabled-opacity);
+}
+.ui-button[data-loading="true"] {
+  cursor: progress;
+}
+.ui-button[data-variant="primary"][data-loading="true"] {
+  opacity: 0.3;
+}
+
+/* — icon + spinner — */
+.ui-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
+  flex-shrink: 0;
+}
+
+.ui-button__spinner {
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
+  flex-shrink: 0;
+  animation: ui-button-spin 1s linear infinite;
+}
+
+@keyframes ui-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
